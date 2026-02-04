@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvestConnect - Conectando Investidores e Empreendedores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #3498db;
+        }
+
+        /* Como Funciona */
+        .how-it-works {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Oportunidades */
+        .opportunities {
+            padding: 80px 0;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid #3498db;
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .opportunity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .opportunity-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+
+        .opportunity-sector {
+            background: #3498db;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .opportunity-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 1rem 0;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            border-radius: 10px;
+            height: 10px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            transition: width 0.3s;
+        }
+
+        /* Formulários */
+        .forms-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .forms-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Cases de Sucesso */
+        .success-cases {
+            padding: 80px 0;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .case-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3498db, #2ecc71);
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .case-quote {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .case-author {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .case-result {
+            background: #e8f5e8;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #3498db;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: #3498db;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+        }
+
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .forms-container {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">InvestConnect</div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#como-funciona">Como Funciona</a></li>
+                <li><a href="#oportunidades">Oportunidades</a></li>
+                <li><a href="#cadastro">Cadastro</a></li>
+                <li><a href="#casos">Cases</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Conectando Investidores e Empreendedores</h1>
+            <p>A plataforma que facilita o acesso a oportunidades de investimento e impulsiona o crescimento de pequenos negócios</p>
+            <div class="cta-buttons">
+                <a href="#oportunidades" class="btn">Ver Oportunidades</a>
+                <a href="#cadastro" class="btn btn-secondary">Cadastrar Empresa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Cadastro</h3>
+                    <p>Empreendedores cadastram seus projetos com informações detalhadas sobre o negócio, necessidades de investimento e plano de crescimento.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Análise</h3>
+                    <p>Nossa equipe analisa cada projeto, verificando viabilidade, documentação e potencial de retorno para garantir qualidade.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Conexão</h3>
+                    <p>Investidores têm acesso às oportunidades selecionadas e podem entrar em contato diretamente com os empreendedores.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <h3>Investimento</h3>
+                    <p>Após negociação, o investimento é realizado com acompanhamento e suporte contínuo para ambas as partes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oportunidades -->
+    <section id="oportunidades" class="opportunities">
+        <div class="container">
+            <h2 class="section-title">Oportunidades de Investimento</h2>
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">TechFood Solutions</h3>
+                        <span class="opportunity-sector">Tecnologia</span>
+                    </div>
+                    <div class="opportunity-amount">R$ 250.000</div>
+                    <p>Aplicativo de delivery focado em comida saudável com sistema de assinatura mensal. Já possui 1.200 usuários ativos.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%;"></div>
+                    </div>
+                    <p><strong>65% captado</strong> • 18 investidores</p>
+                    <button class="btn" onclick="showInterest('TechFood Solutions')">Demonstrar Interesse</button>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">EcoPackaging</h3>
+                        <span class="opportunity-sector">Sustentabilidade</span>
+                    </div>
+                    <div class="opportunity-amount">R$ 150.000</div>
+                    <p>Produção de embalagens biodegradáveis para e-commerce. Contratos firmados com 3 grandes varejistas.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%;"></div>
+                    </div>
+                    <p><strong>40% captado</strong> • 12 investidores</p>
+                    <button class="btn" onclick="showInterest('EcoPackaging')">Demonstrar Interesse</button>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">EduTech Kids</h3>
+                        <span class="opportunity-sector">Educação</span>
+                    </div>
+                    <div class="opportunity-amount">R$ 100.000</div>
+                    <p>Plataforma de ensino online para crianças de 6 a 12 anos com gamificação e acompanhamento parental.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                    <p><strong>80% captado</strong> • 25 investidores</p>
+                    <button class="btn" onclick="showInterest('EduTech Kids')">Demonstrar Interesse</button>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opportunity-header">
+                        <h3 class="opportunity-title">HealthCare Mobile</h3>
+                        <span class="opportunity-sector">Saúde</span>
+                    </div>
+                    <div class="opportunity-amount">R$ 300.000</div>
+                    <p>Aplicativo de telemedicina para consultas básicas e acompanhamento de pacientes crônicos.</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                    <p><strong>30% captado</strong> • 8 investidores</p>
+                    <button class="btn" onclick="showInterest('HealthCare Mobile')">Demonstrar Interesse</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulários -->
+    <section id="cadastro" class="forms-section">
+        <div class="container">
+            <h2 class="section-title">Cadastro e Contato</h2>
+            <div class="forms-container">
+                <div class="form-card">
+                    <h3>Sou Investidor</h3>
+                    <form id="investor-form">
+                        <div class="form-group">
+                            <label for="investor-name">Nome Completo</label>
+                            <input type="text" id="investor-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="investor-email">Email</label>
+                            <input type="email" id="investor-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="investor-phone">Telefone</label>
+                            <input type="tel" id="investor-phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="investment-range">Faixa de Investimento</label>
+                            <select id="investment-range" required>
+                                <option value="">Selecione uma faixa</option>
+                                <option value="50k-100k">R$ 50.000 - R$ 100.000</option>
+                                <option value="100k-250k">R$ 100.000 - R$ 250.000</option>
+                                <option value="250k-500k">R$ 250.000 - R$ 500.000</option>
+                                <option value="500k+">Acima de R$ 500.000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sectors-interest">Setores de Interesse</label>
+                            <select id="sectors-interest" multiple>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="saude">Saúde</option>
+                                <option value="educacao">Educação</option>
+                                <option value="sustentabilidade">Sustentabilidade</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Cadastrar como Investidor</button>
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h3>Sou Empreendedor</h3>
+                    <form id="entrepreneur-form">
+                        <div class="form-group">
+                            <label for="company-name">Nome da Empresa</label>
+                            <input type="text" id="company-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="founder-name">Nome do Fundador</label>
+                            <input type="text" id="founder-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="founder-email">Email</label>
+                            <input type="email" id="founder-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company-sector">Setor da Empresa</label>
+                            <select id="company-sector" required>
+                                <option value="">Selecione um setor</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="saude">Saúde</option>
+                                <option value="educacao">Educação</option>
+                                <option value="sustentabilidade">Sustentabilidade</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="funding-needed">Valor Necessário</label>
+                            <input type="number" id="funding-needed" placeholder="Ex: 100000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="business-description">Descrição do Negócio</label>
+                            <textarea id="business-description" rows="4" placeholder="Descreva brevemente sua empresa e o que ela faz..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Cadastrar Empresa</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cases de Sucesso -->
+    <section id="casos" class="success-cases">
+        <div class="container">
+            <h2 class="section-title">Cases de Sucesso</h2>
+            <div class="cases-grid">
+                <div class="case-card">
+                    <div class="case-avatar">M</div>
+                    <div class="case-quote">
+                        "Através da InvestConnect consegui o investimento necessário para expandir minha startup de delivery. Os investidores foram muito profissionais e o processo foi transparente."
+                    </div>
+                    <div class="case-author">Marina Silva - FoodExpress</div>
+                    <div class="case-result">Crescimento de 300% em 6 meses</div>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-avatar">R</div>
+                    <div class="case-quote">
+                        "Como investidor, encontrei oportunidades de qualidade que se alinhavam com meu perfil de investimento. Já participei de 3 rodadas com excelentes resultados."
+                    </div>
+                    <div class="case-author">Roberto Santos - Investidor Anjo</div>
+                    <div class="case-result">ROI médio de 25% ao ano</div>
+                </div>
+
+                <div class="case-card">
+                    <div class="case-avatar">C</div>
+                    <div class="case-quote">
+                        "Minha empresa de produtos sustentáveis conseguiu investimento e mentoria. Hoje somos referência no setor e expandimos para 3 estados."
+                    </div>
+                    <div class="case-author">Carlos Oliveira - GreenTech</div>
+                    <div class="case-result">Expansão para 3 estados</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>InvestConnect</h3>
+                    <p>Conectando investidores e empreendedores para impulsionar o crescimento de pequenos negócios no Brasil.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#como-funciona">Como Funciona</a></li>
+                        <li><a href="#oportunidades">Oportunidades</a></li>
+                        <li><a href="#cadastro">Cadastro</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Suporte</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>📧 contato@investconnect.com.br</p>
+                    <p>📞 (11) 3456-7890</p>
+                    <p>📍 São Paulo - SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 InvestConnect. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling para links de navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Função para demonstrar interesse
+        function showInterest(companyName) {
+            alert(`Interesse demonstrado em ${companyName}!\n\nEm breve você receberá mais informações sobre esta oportunidade de investimento.`);
+        }
+
+        // Formulário de Investidor
+        document.getElementById('investor-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('investor-name').value;
+            const email = document.getElementById('investor-email').value;
+            const phone = document.getElementById('investor-phone').value;
+            const range = document.getElementById('investment-range').value;
+            
+            alert(`Cadastro realizado com sucesso!\n\nOlá ${name}, você receberá oportunidades de investimento em seu email: ${email}\n\nEntraremos em contato em breve!`);
+            this.reset();
+        });
+
+        // Formulário de Empreendedor
+        document.getElementById('entrepreneur-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const companyName = document.getElementById('company-name').value;
+            const founderName = document.getElementById('founder-name').value;
+            const email = document.getElementById('founder-email').value;
+            const sector = document.getElementById('company-sector').value;
+            const funding = document.getElementById('funding-needed').value;
+            
+            alert(`Cadastro realizado com sucesso!\n\nEmpresa: ${companyName}\nFundador: ${founderName}\nSetor: ${sector}\nValor: R$ ${parseInt(funding).toLocaleString()}\n\nSua empresa passará por nossa análise e em breve você receberá um retorno!`);
+            this.reset();
+        });
+
+        // Animação ao rolar a página
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.step, .opportunity-card, .case-card');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('fade-in');
+                }
+            });
+        }
+
+        // Atualizar barras de progresso
+        function updateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const targetWidth = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = targetWidth;
+                }, 500);
+            });
+        }
+
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Inicializar animações
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', () => {
+            updateProgressBars();
+            animateOnScroll();
+        });
+
+        // Contador de oportunidades
+        function updateCounters() {
+            // Simular contador de empresas cadastradas
+            let companyCount = 0;
+            const companyCounter = setInterval(() => {
+                companyCount += 1;
+                if (companyCount >= 150) {
+                    clearInterval(companyCounter);
+                }
+            }, 50);
+        }
+
+        // Validação de formulários
+        function validateForm(formId) {
+            const form = document.getElementById(formId);
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = '#e74c3c';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '#ddd';
+                }
+            });
+
+            return isValid;
+        }
+
+        // Filtrar oportunidades por setor
+        function filterOpportunities(sector) {
+            const cards = document.querySelectorAll('.opportunity-card');
+            cards.forEach(card => {
+                const cardSector = card.querySelector('.opportunity-sector').textContent.toLowerCase();
+                if (sector === 'all' || cardSector === sector.toLowerCase()) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Tooltip para informações adicionais
+        function createTooltip(element, text) {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'tooltip';
+            tooltip.textContent = text;
+            tooltip.style.cssText = `
+                position: absolute;
+                background: #333;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 4px;
+                font-size: 14px;
+                z-index: 1000;
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 0.3s;
+            `;
+            document.body.appendChild(tooltip);
+
+            element.addEventListener('mouseenter', (e) => {
+                tooltip.style.opacity = '1';
+                tooltip.style.left = e.pageX + 'px';
+                tooltip.style.top = (e.pageY - 40) + 'px';
+            });
+
+            element.addEventListener('mouseleave', () => {
+                tooltip.style.opacity = '0';
+            });
+        }
+
+        // Inicializar tooltips
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-bar');
+            progressBars.forEach(bar => {
+                const percentage = bar.querySelector('.progress-fill').style.width;
+                createTooltip(bar, `${percentage} da meta alcançada`);
+            });
+        });
+
+        // Busca em tempo real
+        function setupSearch() {
+            const searchInput = document.createElement('input');
+            searchInput.type = 'text';
+            searchInput.placeholder = 'Buscar oportunidades...';
+            searchInput.className = 'search-input';
+            searchInput.style.cssText = `
+                width: 100%;
+                max-width: 400px;
+                padding: 12px;
+                border: 2px solid #ddd;
+                border-radius: 25px;
+                font-size: 16px;
+                margin-bottom: 20px;
+            `;
+
+            const opportunitiesSection = document.querySelector('.opportunities .container');
+            const title = opportunitiesSection.querySelector('h2');
+            title.insertAdjacentElement('afterend', searchInput);
+
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.opportunity-card');
+                
+                cards.forEach(card => {
+                    const title = card.querySelector('.opportunity-title').textContent.toLowerCase();
+                    const sector = card.querySelector('.opportunity-sector').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    
+                    if (title.includes(searchTerm) || sector.includes(searchTerm) || description.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Configurar busca após carregamento
+        window.addEventListener('load', setupSearch);
+
+        // Efeito de typing no hero
+        function typeWriter(element, text, speed = 50) {
+            element.textContent = '';
+            let i = 0;
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Aplicar efeito de typing no título principal
+        window.addEventListener('load', function() {
+            const heroTitle = document.querySelector('.hero h1');
+            const originalText = heroTitle.textContent;
+            setTimeout(() => {
+                typeWriter(heroTitle, originalText, 80);
+            }, 500);
+        });
+
+        // Estatísticas animadas
+        function animateStats() {
+            const stats = [
+                { element: '.step:first-child h3', target: 'Cadastro', prefix: '', suffix: '' },
+                { element: '.step:nth-child(2) h3', target: 'Análise', prefix: '', suffix: '' },
+                { element: '.step:nth-child(3) h3', target: 'Conexão', prefix: '', suffix: '' },
+                { element: '.step:last-child h3', target: 'Investimento', prefix: '', suffix: '' }
+            ];
+            
+            // Adicionar estatísticas numéricas
+            const statsContainer = document.createElement('div');
+            statsContainer.className = 'stats-container';
+            statsContainer.style.cssText = `
+                background: linear-gradient(135deg, #2c3e50, #3498db);
+                padding: 60px 0;
+                text-align: center;
+                color: white;
+                margin: 40px 0;
+            `;
+            
+            statsContainer.innerHTML = `
+                <div class="container">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat-companies">0</div>
+                            <div class="stat-label">Empresas Cadastradas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat-investors">0</div>
+                            <div class="stat-label">Investidores Ativos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat-investments">R$ 0</div>
+                            <div class="stat-label">Investimentos Realizados</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="stat-success">0%</div>
+                            <div class="stat-label">Taxa de Sucesso</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const howItWorks = document.querySelector('.how-it-works');
+            howItWorks.insertAdjacentElement('afterend', statsContainer);
+            
+            // Animar números
+            function animateNumber(elementId, target, duration = 2000, isPercentage = false, isCurrency = false) {
+                const element = document.getElementById(elementId);
+                let start = 0;
+                const increment = target / (duration / 16);
+                
+                function updateNumber() {
+                    start += increment;
+                    if (start >= target) {
+                        start = target;
+                    }
+                    
+                    let displayValue = Math.floor(start);
+                    if (isCurrency) {
+                        displayValue = 'R$ ' + displayValue.toLocaleString();
+                    } else if (isPercentage) {
+                        displayValue = Math.floor(start) + '%';
+                    }
+                    
+                    element.textContent = displayValue;
+                    
+                    if (start < target) {
+                        requestAnimationFrame(updateNumber);
+                    }
+                }
+                
+                updateNumber();
+            }
+            
+            // Observar quando a seção entra na viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateNumber('stat-companies', 150);
+                        animateNumber('stat-investors', 75);
+                        animateNumber('stat-investments', 2500000, 2000, false, true);
+                        animateNumber('stat-success', 87, 2000, true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(statsContainer);
+        }
+
+        // Aplicar animações de estatísticas
+        window.addEventListener('load', animateStats);
+
+        // Melhorar experiência do usuário
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar loading states nos botões
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.type === 'submit') {
+                        this.textContent = 'Enviando...';
+                        this.disabled = true;
+                        setTimeout(() => {
+                            this.textContent = this.dataset.originalText || 'Enviar';
+                            this.disabled = false;
+                        }, 2000);
+                    }
+                });
+            });
+
+            // Adicionar estilos para estatísticas
+            const statsStyles = document.createElement('style');
+            statsStyles.textContent = `
+                .stat-number {
+                    font-size: 3rem;
+                    font-weight: bold;
+                    color: #ffffff;
+                    margin-bottom: 0.5rem;
+                }
+                
+                .stat-label {
+                    font-size: 1.1rem;
+                    color: #bdc3c7;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+                
+                .stat-item {
+                    padding: 1rem;
+                    transition: transform 0.3s ease;
+                }
+                
+                .stat-item:hover {
+                    transform: translateY(-5px);
+                }
+                
+                .search-input:focus {
+                    outline: none;
+                    border-color: #3498db;
+                    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+                }
+                
+                .tooltip {
+                    position: absolute;
+                    background: #333;
+                    color: white;
+                    padding: 8px 12px;
+                    border-radius: 4px;
+                    font-size: 14px;
+                    z-index: 1000;
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: opacity 0.3s;
+                }
+                
+                @media (max-width: 768px) {
+                    .stat-number {
+                        font-size: 2rem;
+                    }
+                    
+                    .stat-label {
+                        font-size: 0.9rem;
+                    }
+                }
+            `;
+            document.head.appendChild(statsStyles);
+        });
+
+        // Função para criar filtros por setor
+        function createSectorFilters() {
+            const filtersContainer = document.createElement('div');
+            filtersContainer.className = 'sector-filters';
+            filtersContainer.style.cssText = `
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin: 2rem 0;
+                flex-wrap: wrap;
+            `;
+            
+            const sectors = ['Todos', 'Tecnologia', 'Sustentabilidade', 'Educação', 'Saúde', 'Alimentação'];
+            
+            sectors.forEach(sector => {
+                const filterBtn = document.createElement('button');
+                filterBtn.className = 'filter-btn';
+                filterBtn.textContent = sector;
+                filterBtn.style.cssText = `
+                    padding: 10px 20px;
+                    border: 2px solid #3498db;
+                    background: ${sector === 'Todos' ? '#3498db' : 'white'};
+                    color: ${sector === 'Todos' ? 'white' : '#3498db'};
+                    border-radius: 25px;
+                    cursor: pointer;
+                    transition: all 0.3s;
+                    font-size: 0.9rem;
+                    font-weight: bold;
+                `;
+                
+                filterBtn.addEventListener('click', function() {
+                    // Remover classe ativa de todos os botões
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.style.background = 'white';
+                        btn.style.color = '#3498db';
+                    });
+                    
+                    // Adicionar classe ativa ao botão clicado
+                    this.style.background = '#3498db';
+                    this.style.color = 'white';
+                    
+                    // Filtrar oportunidades
+                    const filterValue = sector === 'Todos' ? 'all' : sector;
+                    filterOpportunities(filterValue);
+                });
+                
+                filtersContainer.appendChild(filterBtn);
+            });
+            
+            const opportunitiesSection = document.querySelector('.opportunities .container');
+            const searchInput = opportunitiesSection.querySelector('.search-input');
+            if (searchInput) {
+                searchInput.insertAdjacentElement('afterend', filtersContainer);
+            }
+        }
+
+        // Função para adicionar notificações
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: ${type === 'success' ? '#27ae60' : '#e74c3c'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 5px;
+                z-index: 1001;
+                opacity: 0;
+                transform: translateX(100%);
+                transition: all 0.3s ease;
+                max-width: 300px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Mostrar notificação
+            setTimeout(() => {
+                notification.style.opacity = '1';
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remover notificação após 3 segundos
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Atualizar formulários com notificações
+        document.addEventListener('DOMContentLoaded', function() {
+            // Substituir alerts por notificações
+            const investorForm = document.getElementById('investor-form');
+            const entrepreneurForm = document.getElementById('entrepreneur-form');
+            
+            if (investorForm) {
+                investorForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const name = document.getElementById('investor-name').value;
+                    showNotification(`Bem-vindo ${name}! Cadastro realizado com sucesso. Você receberá oportunidades em breve.`, 'success');
+                    this.reset();
+                });
+            }
+            
+            if (entrepreneurForm) {
+                entrepreneurForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const companyName = document.getElementById('company-name').value;
+                    showNotification(`${companyName} foi cadastrada com sucesso! Sua empresa passará por análise.`, 'success');
+                    this.reset();
+                });
+            }
+        });
+
+        // Função para mostrar interesse com modal
+        function showInterest(companyName) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            `;
+            
+            const modalContent = document.createElement('div');
+            modalContent.className = 'modal-content';
+            modalContent.style.cssText = `
+                background: white;
+                padding: 2rem;
+                border-radius: 10px;
+                max-width: 500px;
+                width: 90%;
+                text-align: center;
+                transform: scale(0.8);
+                transition: transform 0.3s ease;
+            `;
+            
+            modalContent.innerHTML = `
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">Interesse em ${companyName}</h3>
+                <p style="margin-bottom: 2rem; color: #555;">Para demonstrar interesse nesta oportunidade, por favor preencha seus dados:</p>
+                <form id="interest-form">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" placeholder="Seu nome" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; margin-bottom: 1rem;">
+                        <input type="email" placeholder="Seu email" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; margin-bottom: 1rem;">
+                        <input type="tel" placeholder="Seu telefone" required style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 5px; margin-bottom: 1rem;">
+                    </div>
+                    <div style="display: flex; gap: 1rem; justify-content: center;">
+                        <button type="submit" class="btn">Enviar Interesse</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    </div>
+                </form>
+            `;
+            
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // Mostrar modal
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modalContent.style.transform = 'scale(1)';
+            }, 10);
+            
+            // Fechar modal ao clicar fora
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Tratar envio do formulário
+            const interestForm = modalContent.querySelector('#interest-form');
+            interestForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = this.querySelector('input[type="text"]').value;
+                showNotification(`Obrigado ${name}! Seu interesse em ${companyName} foi registrado.`, 'success');
+                closeModal();
+            });
+        }
+
+        // Função para fechar modal
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(modal);
+                }, 300);
+            }
+        }
+
+        // Implementar lazy loading para otimização
+        function implementLazyLoading() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '50px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animação
+            document.querySelectorAll('.step, .opportunity-card, .case-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Função para salvar dados localmente (simulação)
+        function saveToLocal(key, data) {
+            // Simular salvamento local sem localStorage
+            window.tempStorage = window.tempStorage || {};
+            window.tempStorage[key] = JSON.stringify(data);
+        }
+
+        function getFromLocal(key) {
+            // Simular recuperação local sem localStorage
+            window.tempStorage = window.tempStorage || {};
+            return JSON.parse(window.tempStorage[key] || '[]');
+        }
+
+        // Inicializar todas as funcionalidades
+        window.addEventListener('load', function() {
+            createSectorFilters();
+            implementLazyLoading();
+            
+            // Adicionar contador de visitantes (simulado)
+            const visitCounter = document.createElement('div');
+            visitCounter.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: #3498db;
+                color: white;
+                padding: 10px 15px;
+                border-radius: 25px;
+                font-size: 0.9rem;
+                z-index: 1000;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            `;
+            visitCounter.textContent = '🔥 127 pessoas online';
+            document.body.appendChild(visitCounter);
+            
+            // Simular mudança no contador
+            let onlineCount = 127;
+            setInterval(() => {
+                onlineCount += Math.floor(Math.random() * 3) - 1;
+                if (onlineCount < 90) onlineCount = 90;
+                if (onlineCount > 150) onlineCount = 150;
+                visitCounter.textContent = `🔥 ${onlineCount} pessoas online`;
+            }, 5000);
+        });
+
+        // Adicionar efeito de partículas no fundo (opcional)
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.className = 'particles';
+            particlesContainer.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -1;
+            `;
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 2px;
+                    height: 2px;
+                    background: rgba(52, 152, 219, 0.3);
+                    border-radius: 50%;
+                    animation: float ${Math.random() * 3 + 2}s linear infinite;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+            
+            document.body.appendChild(particlesContainer);
+            
+            // Adicionar animação CSS
+            const particleStyles = document.createElement('style');
+            particleStyles.textContent = `
+                @keyframes float {
+                    0%, 100% { transform: translateY(0px) rotate(0deg); }
+                    50% { transform: translateY(-20px) rotate(180deg); }
+                }
+            `;
+            document.head.appendChild(particleStyles);
+        }
+
+        // Ativar partículas (descomente se desejar)
+        // createParticles();
+    </script>
+</body>
+</html>
